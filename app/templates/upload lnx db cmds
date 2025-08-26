@@ -1,0 +1,14 @@
+1.to download backup file in local db: mysqldump -u root -p remedydb assessment > assessment_backup_02-07-2025.sql
+2.to send backup file to linux server: scp assessment_backup_02-07-2025.sql root@89.116.122.75:/var/www/remedyapp/
+3.to dump the data in linux database:  mysql -u root -p remedydb < /var/www/remedyapp/assessment_backup_02-07-2025.sql
+
+
+
+1. to download backup file in local db: mysqldump -u root -p remedydb remedy > remedy_backup_02-07-2025.sql
+2. to send backup file to linux server: scp remedy_backup_02-07-2025.sql root@89.116.122.75:/var/www/remedyapp/
+3. to dump the data in linux database:  mysql -u root -p remedydb < /var/www/remedyapp/remedy_backup_02-07-2025.sql
+
+AssessmentPictures to server cmd
+1. scp -r "C:\Users\LENOVO\Desktop\picstoserver\*" root@89.116.122.75:/var/www/remedyapp/AssessmentPictures/
+
+mysql -u root -p remedydb < /var/www/remedyapp/comments_backup_22-06-2025.sql

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Area Info</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px 40px;
+      margin-top: 50px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    /* Container for the dropdown section */
+.area-info-container {
+  padding: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Row for both fields */
+.area-table-row {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+/* Group label and input vertically */
+.field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label styling */
+.field-group label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Dropdown styling */
+.field-group select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  min-width: 180px;
+}
+
+/* Get Info button */
+#get-info-btn {
+  padding: 10px 20px;
+  background-color: #007BFF;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#get-info-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Result container */
+.result-box {
+  margin-top: 30px;
+  border-radius: 12px;
+  padding: 25px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: #333;
+}
+
+.result-box h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #007BFF;
+}
+
+.results-grid {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.result-card {
+  flex: 1 1 300px;
+  background: #f3f7ff;
+  border: 1px solid #d6e4ff;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.result-card h4 {
+  margin-bottom: 15px;
+  color: #0056b3;
+  font-size: 17px;
+  border-bottom: 1px solid #c6dfff;
+  padding-bottom: 5px;
+}
+
+.result-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.result-card li {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.result-card li strong {
+  display: inline-block;
+  width: 140px;
+  color: #222;
+}
+
+.result-card li span {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <h2>Area Information</h2>
+    
+    <!-- Container for both labels and fields -->
+    <div class="area-table-row">
+        <div class="field-group">
+            <label for="area-select">Select Area:</label>
+            <select id="area-select">
+            <option value="Area1">Area1</option>
+            <option value="Area2">Area2</option>
+            <option value="Area3">Area3</option>
+            <option value="Area4">Area4</option>
+            <option value="Area5">Area5</option>
+            </select>
+        </div>
+
+        <div class="field-group">
+            <label for="table-select">Select Table:</label>
+            <select id="table-select">
+            <option value="assessment">Assessment</option>
+            <option value="remedy">Remedy</option>
+            </select>
+        </div>
+    </div>
+
+
+    <button id="get-info-btn">Get Info</button>
+
+    <div id="info-results" class="result-box" style="display: none;">
+  <h3>Results for <span id="result-area">Area1</span> (<span id="result-table">assessment</span>)</h3>
+
+  <div class="results-grid">
+    <div class="result-card status">
+      <h4>Status</h4>
+      <ul>
+        <li><strong>In Progress:</strong> <span id="in-progress">48</span></li>
+        <li><strong>Completed:</strong> <span id="completed">904</span></li>
+        <li><strong>PM Approved:</strong> <span id="pm-approved">0</span></li>
+        <li><strong>OE Approved:</strong> <span id="oe-approved">260</span></li>
+      </ul>
+    </div>
+
+    <div class="result-card cases">
+      <h4>Cases</h4>
+      <ul>
+        <li><strong>Case 1:</strong> <span id="case1">21</span></li>
+        <li><strong>Case 2:</strong> <span id="case2">177</span></li>
+        <li><strong>Case 3:</strong> <span id="case3">62</span></li>
+        <li><strong>Case 4:</strong> <span id="case4">0</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+  </div>
+  <script>
+document.getElementById("get-info-btn").addEventListener("click", () => {
+  const area = document.getElementById("area-select").value;
+  const table = document.getElementById("table-select").value;
+
+  fetch("/get-area-info", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ area: area, table: table })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      // Set area and table in heading
+      document.getElementById("result-area").textContent = area;
+      document.getElementById("result-table").textContent = table;
+
+      // Fill values
+      document.getElementById("in-progress").textContent = data.in_progress;
+      document.getElementById("completed").textContent = data.completed;
+      document.getElementById("pm-approved").textContent = data.pm_approved;
+      document.getElementById("oe-approved").textContent = data.oe_approved;
+
+      document.getElementById("case1").textContent = data.case1;
+      document.getElementById("case2").textContent = data.case2;
+      document.getElementById("case3").textContent = data.case3;
+      document.getElementById("case4").textContent = data.case4;
+
+      // Show result box
+      document.getElementById("info-results").style.display = "block";
+    } else {
+      alert("Failed to get data: " + data.message);
+    }
+  })
+  .catch(err => {
+    console.error("Error fetching area info:", err);
+    alert("An error occurred while fetching area info.");
+  });
+});
+</script>
+
+</body>
+</html>

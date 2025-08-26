@@ -1,0 +1,1 @@
+{"case": 1815, "normal": 1815, "remedycase": 220, "remedypics": 63}
